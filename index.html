@@ -2,69 +2,138 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Quick Rewards Check</title>
+<meta name="theme-color" content="#1a1036">
+<title>Rewards Match - Australia</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,system-ui,Roboto,Arial,sans-serif;background:#f4f1ea;color:#1d1d1f;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
-.card{background:#fff;max-width:420px;width:100%;border-radius:18px;padding:26px 22px;box-shadow:0 6px 24px rgba(0,0,0,.08)}
-.top{display:flex;justify-content:space-between;font-size:13px;color:#6b6b6b;margin-bottom:14px}
-.bar{height:6px;background:#eee;border-radius:3px;margin-bottom:22px;overflow:hidden}
-.fill{height:100%;width:0;background:#1f8a5b;transition:width .25s}
-h1{font-size:22px;line-height:1.25;margin-bottom:8px}
-p.sub{font-size:15px;color:#555;margin-bottom:20px}
-.q{display:none}.q.on{display:block}
-.q h2{font-size:19px;margin-bottom:16px;line-height:1.3}
-button.opt{display:block;width:100%;text-align:left;font-size:17px;padding:15px 16px;margin-bottom:10px;border:2px solid #e3e3e3;border-radius:12px;background:#fff;color:#1d1d1f;cursor:pointer}
-button.opt:active{border-color:#1f8a5b;background:#eef8f2}
-a.go{display:block;text-align:center;font-size:18px;font-weight:700;padding:17px;border-radius:12px;background:#1f8a5b;color:#fff;text-decoration:none;margin-top:6px}
-.small{font-size:12px;color:#888;margin-top:16px;line-height:1.45}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:-apple-system,system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:radial-gradient(1200px 600px at 10% -10%,#6d2cff 0%,transparent 60%),radial-gradient(900px 500px at 110% 110%,#00c2a8 0%,transparent 55%),#1a1036;overflow-x:hidden}
+.glow{position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(70px);opacity:.35;z-index:0;animation:float 9s ease-in-out infinite}
+.g1{background:#ff4fb3;top:-90px;right:-110px}.g2{background:#3d7bff;bottom:-120px;left:-120px;animation-delay:-4s}
+@keyframes float{50%{transform:translate(30px,40px) scale(1.1)}}
+.card{position:relative;z-index:1;max-width:430px;width:100%;border-radius:24px;padding:24px 20px 22px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:12px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);padding:5px 10px;border-radius:99px}
+.dot{width:7px;height:7px;border-radius:50%;background:#2ff3a0;box-shadow:0 0 0 0 rgba(47,243,160,.7);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(47,243,160,0)}100%{box-shadow:0 0 0 0 rgba(47,243,160,0)}}
+.bar{height:8px;background:rgba(255,255,255,.12);border-radius:99px;margin-bottom:22px;overflow:hidden}
+.fill{height:100%;width:6%;border-radius:99px;background:linear-gradient(90deg,#2ff3a0,#4fd1ff,#b26bff,#2ff3a0);background-size:300% 100%;animation:shim 2.5s linear infinite;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes shim{to{background-position:300% 0}}
+.q{display:none}.q.on{display:block;animation:in .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+h1{font-size:26px;line-height:1.15;margin-bottom:8px;font-weight:800;letter-spacing:-.01em}
+h1 .hl{background:linear-gradient(90deg,#2ff3a0,#4fd1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.sub{font-size:15px;color:rgba(255,255,255,.78);margin-bottom:20px;line-height:1.4}
+h2{font-size:20px;margin-bottom:14px;line-height:1.3;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid.one{grid-template-columns:1fr}
+button.opt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;text-align:left;font-size:16px;font-weight:600;padding:16px 14px;border:1px solid rgba(255,255,255,.18);border-radius:16px;
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));color:#fff;cursor:pointer;transition:transform .12s,border-color .2s,background .2s}
+.grid.one button.opt{flex-direction:row;align-items:center;gap:12px}
+button.opt .ic{font-size:24px;line-height:1}
+button.opt:active,button.opt.sel{transform:scale(.97);border-color:#2ff3a0;background:linear-gradient(160deg,rgba(47,243,160,.28),rgba(79,209,255,.12))}
+.load{text-align:center;padding:26px 0 10px}
+.spin{width:58px;height:58px;margin:0 auto 18px;border-radius:50%;border:5px solid rgba(255,255,255,.15);border-top-color:#2ff3a0;border-right-color:#4fd1ff;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.check{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;
+  background:linear-gradient(135deg,#2ff3a0,#4fd1ff);color:#1a1036;box-shadow:0 0 0 8px rgba(47,243,160,.18);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.center{text-align:center}
+a.go{position:relative;display:block;text-align:center;font-size:19px;font-weight:800;padding:18px;border-radius:16px;margin-top:6px;color:#1a1036;text-decoration:none;
+  background:linear-gradient(90deg,#2ff3a0,#4fd1ff);box-shadow:0 10px 30px rgba(47,243,160,.35);overflow:hidden;animation:pulse 2s ease-in-out infinite}
+a.go:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:sweep 2.6s infinite}
+@keyframes sweep{60%,100%{left:130%}}
+@keyframes pulse{50%{transform:scale(1.03)}}
+.small{font-size:11.5px;color:rgba(255,255,255,.6);margin-top:16px;line-height:1.5}
+.trust{display:flex;justify-content:center;gap:14px;margin-top:14px;font-size:12px;color:rgba(255,255,255,.7)}
 </style>
+<!-- Microsoft Clarity: replace CLARITY_ID with your project ID -->
+<script>
+var CLARITY_ID="CLARITY_ID";
+if(CLARITY_ID!=="CLARITY_ID"){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY_ID);}
+</script>
 </head>
 <body>
+<div class="glow g1"></div><div class="glow g2"></div>
 <div class="card">
-  <div class="top"><span>Quick rewards check</span><span id="step">1 of 3</span></div>
+  <div class="top"><span class="badge"><span class="dot"></span>Australia</span><span id="step">Step 1 of 3</span></div>
   <div class="bar"><div class="fill" id="fill"></div></div>
 
-  <div class="q on" data-i="0">
-    <h1>3 quick questions</h1>
-    <p class="sub">Answer to see which rewards offer is available for you today in Australia.</p>
+  <div class="q on" data-s="q1_age">
+    <h1>Find your <span class="hl">rewards match</span></h1>
+    <p class="sub">3 quick taps. We'll show you a rewards offer currently open to Australians.</p>
     <h2>How old are you?</h2>
-    <button class="opt">18 – 24</button>
-    <button class="opt">25 – 34</button>
-    <button class="opt">35 – 54</button>
-    <button class="opt">55+</button>
+    <div class="grid">
+      <button class="opt" data-v="18-24"><span class="ic">🎓</span>18 – 24</button>
+      <button class="opt" data-v="25-34"><span class="ic">💼</span>25 – 34</button>
+      <button class="opt" data-v="35-54"><span class="ic">🏡</span>35 – 54</button>
+      <button class="opt" data-v="55+"><span class="ic">🌅</span>55+</button>
+    </div>
   </div>
 
-  <div class="q" data-i="1">
-    <h2>Which reward would you like most?</h2>
-    <button class="opt">Gift cards</button>
-    <button class="opt">Tech &amp; gadgets</button>
-    <button class="opt">Cash rewards</button>
-    <button class="opt">Shopping vouchers</button>
+  <div class="q" data-s="q2_reward">
+    <h2>Which reward would you pick?</h2>
+    <div class="grid">
+      <button class="opt" data-v="giftcards"><span class="ic">🎁</span>Gift cards</button>
+      <button class="opt" data-v="tech"><span class="ic">📱</span>Tech &amp; gadgets</button>
+      <button class="opt" data-v="cash"><span class="ic">💸</span>Cash rewards</button>
+      <button class="opt" data-v="shopping"><span class="ic">🛍️</span>Shopping vouchers</button>
+    </div>
   </div>
 
-  <div class="q" data-i="2">
-    <h2>Do you enter online giveaways?</h2>
-    <button class="opt">Yes, often</button>
-    <button class="opt">Sometimes</button>
-    <button class="opt">This would be my first</button>
+  <div class="q" data-s="q3_giveaways">
+    <h2>Have you entered online giveaways before?</h2>
+    <div class="grid one">
+      <button class="opt" data-v="often"><span class="ic">🔥</span>Yes, often</button>
+      <button class="opt" data-v="sometimes"><span class="ic">👍</span>Sometimes</button>
+      <button class="opt" data-v="first"><span class="ic">✨</span>This would be my first</button>
+    </div>
   </div>
 
-  <div class="q" data-i="3">
-    <h1>Thanks, you're done</h1>
-    <p class="sub">There's a rewards offer open to Australian residents right now. Tap below to see it and read the entry details.</p>
-    <a class="go" id="go" href="https://tvuub.bemobtrcks.com/click">See the offer</a>
-    <p class="small">This is a sponsored offer from a third party. Entry requirements and terms are set by the offer provider and shown on the next page. Taking part is optional and does not guarantee a prize.</p>
+  <div class="q" data-s="loading">
+    <div class="load"><div class="spin"></div><h2>Loading your offer…</h2></div>
+  </div>
+
+  <div class="q center" data-s="result">
+    <div class="check">✓</div>
+    <h1>Your offer is <span class="hl">ready</span></h1>
+    <p class="sub">There's a rewards offer open to Australian residents right now. Tap below to see it and check the entry details.</p>
+    <a class="go" id="go" href="https://tvuub.bemobtrcks.com/click">See my offer →</a>
+    <div class="trust"><span>✓ Free to view</span><span>🇦🇺 AU residents</span></div>
+    <p class="small">Sponsored offer from a third party. Entry requirements and terms are set by the offer provider and shown on the next page. Taking part is optional and does not guarantee a prize.</p>
   </div>
 </div>
 <script>
 (function(){
-  var qs=document.querySelectorAll('.q'),i=0,fill=document.getElementById('fill'),step=document.getElementById('step');
-  function show(n){qs[i].classList.remove('on');i=n;qs[i].classList.add('on');
-    fill.style.width=(Math.min(n,3)/3*100)+'%';step.textContent=n<3?(n+1)+' of 3':'Done';}
-  document.querySelectorAll('button.opt').forEach(function(b){b.addEventListener('click',function(){show(i+1)})});
+  var qs=document.querySelectorAll('.q'),i=0,fill=document.getElementById('fill'),step=document.getElementById('step'),t0=Date.now(),answers={};
+  function ev(name){try{if(window.clarity){clarity("event",name);}}catch(e){}}
+  function tag(k,v){try{if(window.clarity){clarity("set",k,String(v));}}catch(e){}}
+  ev("quiz_view");
+  function show(n){
+    qs[i].classList.remove('on');i=n;qs[i].classList.add('on');
+    var s=qs[i].getAttribute('data-s');
+    fill.style.width=[6,36,68,90,100][n]+'%';
+    step.textContent=n<3?'Step '+(n+1)+' of 3':(n===3?'Matching':'Done');
+    if(s==='result'){ev("quiz_result_shown");tag("secs_to_result",Math.round((Date.now()-t0)/1000));}
+  }
+  document.querySelectorAll('button.opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      var s=qs[i].getAttribute('data-s');
+      b.classList.add('sel');
+      answers[s]=b.getAttribute('data-v');
+      tag(s,answers[s]);ev(s+"_answered");
+      setTimeout(function(){
+        if(i===2){show(3);setTimeout(function(){show(4)},900);}else{show(i+1);}
+      },180);
+    });
+  });
+  document.getElementById('go').addEventListener('click',function(){
+    ev("offer_click");tag("secs_to_click",Math.round((Date.now()-t0)/1000));
+  });
 })();
 </script>
 </body>
